@@ -12,6 +12,6 @@ graceful_shutdown() {
 }
 
 trap 'graceful_shutdown' SIGTERM SIGINT
-wine "${EXECUTABLE}" &
+wine "${EXECUTABLE}" "${ARGS}" &
 WINE_PID=$!
 wait "$WINE_PID"
