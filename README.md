@@ -1,6 +1,8 @@
 # Mallardling Wine Containerfiles
 
-Whole premise of this repository is to provide various configurations for running Windows-only game servers under Wine in a containerized environment. No images are provided as they're pretty bulky and GitHub would probably have thrown me out by now. They all follow the same philosophy as my other projects do where it's ran on rootless Podman on the host and with a rootless user inside the container.
+Whole premise of this repository is to provide various configurations for running Windows-only game servers under Wine in a containerized environment. No images are provided as they're pretty bulky and GitHub would probably have thrown me out by now. They all follow the same philosophy as my other projects do where it's ran on rootless Podman on the host and with a rootless user inside the container. Worked fine in my use-case but YMMV.
+
+No SteamCMD included. Maybe eventually when I stop being a lazy ass I'll make an image with SteamCMD pre-installed so you can instantly set up a game server but that's more if somebody would want that, too lazy to do that otherwise.
 
 ## Types
 
