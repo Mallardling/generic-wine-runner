@@ -24,6 +24,7 @@ RUN apt update \
     && addgroup \
         --system \
         --gid "${CONT_GID}" \
+        --gecos "" \
         "${CONT_GROUP}" \
     && adduser \
         --home "/srv" \
@@ -31,6 +32,7 @@ RUN apt update \
         --uid ${CONT_UID} \
         --ingroup ${CONT_GROUP} \
         --disabled-password \
+        --gecos "" \
         ${CONT_USER} \
     && chown wine-runner:wine-runner /srv
 
