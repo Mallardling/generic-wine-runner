@@ -2,13 +2,14 @@ FROM    public.ecr.aws/docker/library/debian:trixie-slim AS base
 
 ARG     CONT_USER=wine-runner \
         CONT_GROUP=wine-runner \
-        CONT_UID=1100 \
-        CONT_GID=1100 \
-        DEBIAN_FRONTEND=noninteractive
+        CONT_UID=11000 \
+        CONT_GID=11000
 
 ENV     WINEDEBUG=-all \
         WINEPREFIX=/srv/.wine \
         XDG_RUNTIME_DIR=/tmp
+
+ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt update \
     && apt upgrade -y \
