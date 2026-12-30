@@ -4,7 +4,7 @@ Whole premise of this repository is to provide various configurations for runnin
 
 ## Types
 
-`Generic.Containerfile` is used for building a generic Wine image that will load any executable binary from `/srv/app`. You just set `EXECUTABLE` environment variable to the `.exe` and pass extra `ARGS` if you wish also via environment variable of the same name and run the image.
+`Generic.Containerfile` & `Generic-Cache.Containerfile` is used for building a generic Wine image that will load any executable binary from `/srv/app`. You just set `EXECUTABLE` environment variable to the `.exe` and pass extra `ARGS` if you wish also via environment variable of the same name and run the image.
 
 ```.container
 # Example Quadlet for Portal Knights server
