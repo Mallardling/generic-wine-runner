@@ -42,7 +42,6 @@ WORKDIR /srv/app
 RUN wine reg add "HKCU\Software\Wine\Drivers" /v Graphics /t REG_SZ /d "null" /f >/dev/null 2>&1 \
     && wineserver -w \
     && WINEPREFIX=/srv/.wine winetricks --unattended --optout --no-isolate alldlls=builtin nocrashdialog sound=disabled win11 vd=off autostart_winedbg=disabled \
-    && WINEPREFIX=/srv/.wine winetricks --unattended --optout --no-isolate crypt32 \
     && WINEPREFIX=/srv/.wine winetricks --unattended --optout --no-isolate mfc100 mfc110 mfc120 mfc140 mfc90 mfc80 mfc71 mfc70 mfc42 mfc40 msvcirt msvcrt40 vcrun2026 \
     && rm -rf /srv/.cache
 
