@@ -1,5 +1,5 @@
-# https://github.com/Windows81/Roblox-Freedom-Distribution
 # Modified Containerfile to install wine & drop RFD binary
+# https://github.com/Windows81/Roblox-Freedom-Distribution
 FROM    public.ecr.aws/docker/library/debian:trixie-slim AS base
 
 ARG     CONT_USER=wine-runner \
@@ -7,11 +7,14 @@ ARG     CONT_USER=wine-runner \
         CONT_UID=11000 \
         CONT_GID=11000
 
-ENV DEBIAN_FRONTEND=noninteractive
-
 ENV     WINEDEBUG=-all \
         WINEPREFIX=/srv/.wine \
-        XDG_RUNTIME_DIR=/tmp
+        XDG_RUNTIME_DIR=/tmp \
+        TINI_SUBREAPER=1
+
+ENV     DEBIAN_FRONTEND=noninteractive
+ENV     PYTHONDONTWRITEBYTECODE=1
+ENV     PYTHONUNBUFFERED=1
 
 RUN apt update \
     && apt upgrade -y \
@@ -41,6 +44,7 @@ RUN apt update \
 USER    wine-runner:wine-runner
 WORKDIR /srv/app
 
+# Set null graphics driver so apps don't fail when trying to hook a display. Works great for CLI-only applications.
 RUN wine reg add "HKCU\Software\Wine\Drivers" /v Graphics /t REG_SZ /d "null" /f >/dev/null 2>&1 \
     && wineserver -w \
     && WINEPREFIX=/srv/.wine winetricks --unattended --optout --no-isolate alldlls=builtin nocrashdialog sound=disabled win11 vd=off autostart_winedbg=disabled \
@@ -58,5 +62,7 @@ RUN apt remove -y p7zip-full cabextract gpg \
     && rm /usr/local/bin/winetricks
 
 USER    wine-runner:wine-runner
+# Persistence for files that RFD downloads in case somebody forgets to set it explicitly
+VOLUME  /srv/app
 
 ENTRYPOINT ["tini", "--", "/srv/app/rfd"]
