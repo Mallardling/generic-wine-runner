@@ -74,7 +74,7 @@ Final size for the image after building will be `3.87GB`. You'll need `~6-7GB` t
 ## What does it do?
 
 - Runs as shell-less `wine-runner` (`11000:11000`) user
-- Uses `null ` display driver which satisfies most CLI-only Windows application cravings for a display
+- Uses `null` display driver which satisfies most CLI-only Windows application cravings for a display
 - Gracefully stops processes inside with `wineserer -k2` (probably)
 - Makes use of `tini` to handle `SIGTERM` and `SIGINT` (also reaps sub-processes)
 - Launches any mounted executable from `/srv/app`
